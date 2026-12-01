@@ -1,0 +1,160 @@
+{
+  "entities": {
+    "UserWorkspace": {
+      "title": "UserWorkspace",
+      "description": "Persisted FutureMe user profile, explored 3D career rooms, mentor conversations, 60-second virtual shift scores, and reality-check reflections.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the workspace owner."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "User's explorer display name."
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Verified account email stored strictly in the owner's private workspace."
+        },
+        "stage": {
+          "type": "string",
+          "enum": ["school", "college", "switcher"],
+          "description": "Current life/education stage."
+        },
+        "targetCareer": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Selected career field or unsure."
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["male", "female"],
+          "description": "3D player avatar presentation."
+        },
+        "jacketColor": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "Hex color for player avatar jacket."
+        },
+        "visorColor": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "Hex color for player avatar visor."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "te"],
+          "description": "Interface and voice language preference."
+        },
+        "onboarded": {
+          "type": "boolean",
+          "description": "Whether initial avatar and field setup was completed."
+        },
+        "exploredZones": {
+          "type": "array",
+          "description": "List of up to 10 explored career room identifiers."
+        },
+        "talkedAvatars": {
+          "type": "array",
+          "description": "List of up to 10 career mentors spoken with."
+        },
+        "shiftResults": {
+          "type": "object",
+          "description": "Map of careerId to 60-second virtual shift result metrics."
+        },
+        "reflections": {
+          "type": "object",
+          "description": "Map of careerId to user post-shift reflection ratings."
+        },
+        "dsProgress": {
+          "type": "object",
+          "description": "Data Science interactive workstation milestone progress."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when workspace was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last workspace update."
+        }
+      },
+      "required": [
+        "ownerUid",
+        "displayName",
+        "stage",
+        "targetCareer",
+        "gender",
+        "jacketColor",
+        "visorColor",
+        "language",
+        "onboarded",
+        "exploredZones",
+        "talkedAvatars",
+        "shiftResults",
+        "reflections",
+        "dsProgress",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CareerNote": {
+      "title": "CareerNote",
+      "description": "Personal reality-check note or action takeaway saved by a signed-in user for a specific career.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the note author."
+        },
+        "careerId": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Target career identifier."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Short note title."
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "Detailed personal reflection or career roadmap note."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["ownerUid", "careerId", "title", "body", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserWorkspace" },
+      "description": "Private owner-only FutureMe workspace document storing user profile, 3D exploration progress, shift scores, and reflections."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/CareerNote" },
+      "description": "Owner-only personal career notes and reflection takeaways linked to a user workspace."
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "CareerVerse 3D",
+  "description": "3D open-world career reality-check simulator with live voice mentors, 60-second virtual shifts, interactive career portals, and Data Science office exploration.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
